@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 婚纱摄影平台</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">
+            <i class="bi bi-heart-pink-fill" style="color: #d63384;"></i> 婚纱摄影平台
+        </a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">首页</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/package/list}">摄影套餐</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/sample/list}">客片样片</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/photographer/list}">摄影师</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/appointment/create}">在线预约</a></li>
+                <li class="nav-item"><a class="nav-link active" th:href="@{/about}">关于我们</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="detail-header">
+    <div class="container">
+        <h1 class="text-center mb-3" style="font-size: 36px; font-weight: bold; color: #333;">
+            <i class="bi bi-info-circle-fill" style="color: #d63384;"></i> 关于我们
+        </h1>
+        <p class="text-center text-muted">专业婚纱摄影服务平台</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="form-container mb-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="mb-4" style="color: #d63384;">我们的故事</h2>
+                <p class="text-muted mb-4">
+                    婚纱摄影平台成立于2015年，是一家专注于婚纱摄影服务的综合性平台。我们致力于为新人提供一站式婚纱摄影解决方案，从风格选择到档期锁定，让您的婚纱照之旅轻松愉快。
+                </p>
+                <p class="text-muted mb-4">
+                    经过多年的发展，我们已与全国1000+专业摄影师建立合作关系，服务超过50000对新人，客户满意度高达98%。我们相信，每一对新人都值得拥有最美的婚纱照，每一份爱情都值得被永恒记录。
+                </p>
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="h2 text-primary">1000+</div>
+                        <div class="text-muted small">合作摄影师</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="h2 text-primary">50000+</div>
+                        <div class="text-muted small">服务新人</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="h2 text-primary">98%</div>
+                        <div class="text-muted small">客户满意度</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beautiful%20wedding%20photography%20studio%20professional%20elegant%20modern&image_size=square_hd" 
+                     class="img-fluid rounded shadow-lg" alt="关于我们">
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2><i class="bi bi-star-fill" style="color: #d63384;"></i> 我们的优势</h2>
+        <p>选择我们，选择专业与贴心</p>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="form-container h-100 text-center">
+                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="bi bi-search-heart" style="font-size: 36px; color: #d63384;"></i>
+                </div>
+                <h4 class="mb-3">智能检索</h4>
+                <p class="text-muted">按风格、价格、拍摄地点等多条件筛选，帮助您快速找到心仪的摄影套餐和摄影师。</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="form-container h-100 text-center">
+                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="bi bi-calendar-check" style="font-size: 36px; color: #d63384;"></i>
+                </div>
+                <h4 class="mb-3">在线预约</h4>
+                <p class="text-muted">简化传统线下咨询流程，支持在线选择档期、提交需求，一键锁定心仪档期。</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="form-container h-100 text-center">
+                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="bi bi-chat-dots" style="font-size: 36px; color: #d63384;"></i>
+                </div>
+                <h4 class="mb-3">三方协作</h4>
+                <p class="text-muted">支持客服、摄影师与客户三方在线协作，随时沟通拍摄需求，确保拍摄效果。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2><i class="bi bi-trophy-fill" style="color: #d63384;"></i> 服务理念</h2>
+        <p>我们的承诺</p>
+    </div>
+
+    <div class="form-container">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h5 class="mb-3"><i class="bi bi-check-circle-fill text-success"></i> 品质保证</h5>
+                <p class="text-muted">所有合作摄影师均经过严格筛选，确保拍摄品质。不满意可重拍，让您无后顾之忧。</p>
+            </div>
+            <div class="col-md-6 mb-4">
+                <h5 class="mb-3"><i class="bi bi-check-circle-fill text-success"></i> 透明消费</h5>
+                <p class="text-muted">明码标价，无隐形消费。套餐内容清晰透明，让您明白消费，安心选择。</p>
+            </div>
+            <div class="col-md-6 mb-4">
+                <h5 class="mb-3"><i class="bi bi-check-circle-fill text-success"></i> 贴心服务</h5>
+                <p class="text-muted">专业客服团队全程跟进，从预约到取件，每一个环节都有专人服务。</p>
+            </div>
+            <div class="col-md-6 mb-4">
+                <h5 class="mb-3"><i class="bi bi-check-circle-fill text-success"></i> 售后保障</h5>
+                <p class="text-muted">完善的售后服务体系，产品质量问题免费返修，让您的婚纱照始终完美如新。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h4><i class="bi bi-heart-pink-fill" style="color: #d63384;"></i> 婚纱摄影平台</h4>
+                <p>专业的婚纱摄影服务平台，为您提供优质的摄影师、精美的摄影套餐、贴心的预约服务。</p>
+            </div>
+            <div class="col-md-2">
+                <h4>快速链接</h4>
+                <a th:href="@{/package/list}">摄影套餐</a>
+                <a th:href="@{/sample/list}">客片样片</a>
+                <a th:href="@{/photographer/list}">摄影师</a>
+                <a th:href="@{/appointment/create}">在线预约</a>
+            </div>
+            <div class="col-md-3">
+                <h4>服务支持</h4>
+                <a th:href="@{/about}">关于我们</a>
+                <a th:href="@{/contact}">联系我们</a>
+            </div>
+            <div class="col-md-3">
+                <h4>联系方式</h4>
+                <p><i class="bi bi-telephone-fill"></i> 客服热线：400-888-8888</p>
+                <p><i class="bi bi-envelope-fill"></i> 邮箱：service@wedding.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 婚纱摄影平台 版权所有</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

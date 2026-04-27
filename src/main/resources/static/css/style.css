@@ -1,0 +1,655 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+a {
+    color: #d63384;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #be185d;
+    text-decoration: none;
+}
+
+/* 导航栏样式 */
+.navbar {
+    background: linear-gradient(135deg, #fff 0%, #fdf2f8 100%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 0;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: #d63384 !important;
+    padding: 15px 0;
+}
+
+.navbar-nav .nav-link {
+    color: #555 !important;
+    font-size: 16px;
+    padding: 20px 20px !important;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: #d63384 !important;
+    background-color: rgba(214, 51, 132, 0.1);
+}
+
+/* 轮播图样式 */
+.carousel-item {
+    height: 500px;
+    background-size: cover;
+    background-position: center;
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.carousel-caption h3 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.carousel-caption p {
+    font-size: 18px;
+}
+
+/* 区域标题 */
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #d63384, #f472b6);
+    border-radius: 2px;
+}
+
+.section-title p {
+    color: #666;
+    font-size: 16px;
+}
+
+/* 卡片样式 */
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.card-text {
+    color: #666;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* 价格样式 */
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #d63384;
+}
+
+.price .original {
+    font-size: 14px;
+    color: #999;
+    text-decoration: line-through;
+    margin-left: 10px;
+}
+
+/* 按钮样式 */
+.btn-primary {
+    background: linear-gradient(135deg, #d63384 0%, #f472b6 100%);
+    border: none;
+    border-radius: 25px;
+    padding: 10px 30px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #be185d 0%, #ec4899 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(214, 51, 132, 0.4);
+}
+
+.btn-outline-primary {
+    color: #d63384;
+    border-color: #d63384;
+    border-radius: 25px;
+    padding: 10px 30px;
+    font-size: 16px;
+}
+
+.btn-outline-primary:hover {
+    background-color: #d63384;
+    border-color: #d63384;
+}
+
+/* 标签样式 */
+.badge {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 15px;
+    margin-right: 5px;
+}
+
+.badge-pink {
+    background-color: #fce7f3;
+    color: #d63384;
+}
+
+.badge-info {
+    background-color: #e0f2fe;
+    color: #0284c7;
+}
+
+.badge-success {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.badge-warning {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+/* 搜索栏样式 */
+.search-box {
+    background: linear-gradient(135deg, #fff 0%, #fdf2f8 100%);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+}
+
+.search-box .form-control,
+.search-box .form-select {
+    border-radius: 25px;
+    padding: 12px 20px;
+    border: 1px solid #fce7f3;
+    transition: all 0.3s ease;
+}
+
+.search-box .form-control:focus,
+.search-box .form-select:focus {
+    border-color: #d63384;
+    box-shadow: 0 0 0 0.25rem rgba(214, 51, 132, 0.25);
+}
+
+/* 分页样式 */
+.pagination {
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.page-link {
+    color: #d63384;
+    border-radius: 50%;
+    margin: 0 5px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #fce7f3;
+}
+
+.page-link:hover,
+.page-item.active .page-link {
+    background-color: #d63384;
+    border-color: #d63384;
+    color: white;
+}
+
+/* 详情页样式 */
+.detail-header {
+    background: linear-gradient(135deg, #fdf2f8 0%, #fff 100%);
+    padding: 50px 0;
+    margin-bottom: 40px;
+}
+
+.detail-image {
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.detail-info h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.detail-info .price {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.detail-info .tags {
+    margin-bottom: 20px;
+}
+
+.detail-info .feature {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.detail-info .feature i {
+    color: #d63384;
+    margin-right: 10px;
+}
+
+/* 摄影师卡片 */
+.photographer-card {
+    text-align: center;
+}
+
+.photographer-card .avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    margin: -60px auto 15px;
+}
+
+.photographer-card .name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.photographer-card .rating {
+    color: #fbbf24;
+    margin-bottom: 10px;
+}
+
+.photographer-card .intro {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* 样片展示 */
+.sample-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.sample-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.sample-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.sample-item:hover img {
+    transform: scale(1.1);
+}
+
+.sample-item .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    padding: 30px 20px 20px;
+    color: white;
+}
+
+.sample-item .overlay h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.sample-item .overlay p {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* 档期日历 */
+.calendar-container {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.calendar-day-header {
+    text-align: center;
+    font-weight: bold;
+    color: #666;
+    padding: 10px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.calendar-day.empty {
+    background: #f8f9fa;
+    cursor: default;
+}
+
+.calendar-day.available {
+    background: #dcfce7;
+    border-color: #16a34a;
+}
+
+.calendar-day.available:hover {
+    background: #bbf7d0;
+    transform: scale(1.05);
+}
+
+.calendar-day.partial {
+    background: #fef3c7;
+    border-color: #d97706;
+}
+
+.calendar-day.booked {
+    background: #fee2e2;
+    border-color: #dc2626;
+    cursor: not-allowed;
+}
+
+.calendar-day .date {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.calendar-day .status {
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+/* 时间槽 */
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.time-slot {
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.time-slot.available {
+    background: #dcfce7;
+    border-color: #16a34a;
+}
+
+.time-slot.available:hover {
+    background: #bbf7d0;
+    transform: scale(1.02);
+}
+
+.time-slot.booked {
+    background: #fee2e2;
+    border-color: #dc2626;
+    cursor: not-allowed;
+}
+
+.time-slot .time {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.time-slot .status-text {
+    font-size: 12px;
+}
+
+/* 表单样式 */
+.form-container {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.form-container h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #333;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #d63384;
+    box-shadow: 0 0 0 0.25rem rgba(214, 51, 132, 0.25);
+}
+
+/* 订单卡片 */
+.order-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+}
+
+.order-card .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.order-card .order-no {
+    font-size: 14px;
+    color: #666;
+}
+
+.order-card .order-status {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.order-card .order-content {
+    display: flex;
+    gap: 20px;
+}
+
+.order-card .order-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.order-card .order-info h4 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.order-card .order-info p {
+    margin-bottom: 5px;
+    color: #666;
+}
+
+.order-card .order-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #d63384;
+}
+
+/* 页脚样式 */
+.footer {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    color: #9ca3af;
+    padding: 60px 0 30px;
+    margin-top: 80px;
+}
+
+.footer h4 {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.footer a {
+    color: #9ca3af;
+    display: block;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: #f472b6;
+}
+
+.footer-bottom {
+    border-top: 1px solid #374151;
+    padding-top: 30px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .carousel-item {
+        height: 300px;
+    }
+
+    .carousel-caption h3 {
+        font-size: 24px;
+    }
+
+    .carousel-caption p {
+        font-size: 14px;
+    }
+
+    .section-title h2 {
+        font-size: 24px;
+    }
+
+    .card-img-top {
+        height: 180px;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+}
+
+/* 状态颜色 */
+.status-pending { background: #fef3c7; color: #d97706; }
+.status-confirmed { background: #dbeafe; color: #2563eb; }
+.status-shooting { background: #ddd6fe; color: #7c3aed; }
+.status-completed { background: #dcfce7; color: #16a34a; }
+.status-cancelled { background: #fee2e2; color: #dc2626; }

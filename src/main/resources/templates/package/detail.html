@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pkg.name} + ' - 婚纱摄影平台'">套餐详情 - 婚纱摄影平台</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">
+            <i class="bi bi-heart-pink-fill" style="color: #d63384;"></i> 婚纱摄影平台
+        </a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">首页</a></li>
+                <li class="nav-item"><a class="nav-link active" th:href="@{/package/list}">摄影套餐</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/sample/list}">客片样片</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/photographer/list}">摄影师</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/appointment/create}">在线预约</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="detail-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bg-transparent p-0 mb-3">
+                <li class="breadcrumb-item"><a th:href="@{/}">首页</a></li>
+                <li class="breadcrumb-item"><a th:href="@{/package/list}">摄影套餐</a></li>
+                <li class="breadcrumb-item active" th:text="${pkg.name}">套餐名称</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="form-container">
+                <div id="packageCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img th:src="${pkg.coverImage}" class="d-block w-100 rounded" style="height: 450px; object-fit: cover;" alt="主图">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#packageCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#packageCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+
+                <div class="detail-info">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div>
+                            <h1 class="mb-2" th:text="${pkg.name}">套餐名称</h1>
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <span class="badge badge-pink" th:if="${pkg.style != null}" th:text="${pkg.style}">风格</span>
+                                <span class="badge badge-info" th:if="${pkg.location != null}" th:text="${pkg.location}">地点</span>
+                                <span class="text-muted small">
+                                    <i class="bi bi-eye"></i> <span th:text="${pkg.viewCount}">0</span> 浏览
+                                </span>
+                                <span class="text-muted small">
+                                    <i class="bi bi-star-fill text-warning"></i> <span th:text="${pkg.rating}">5.0</span> 评分
+                                </span>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <div class="price" th:text="'¥' + ${#numbers.formatDecimal(pkg.price, 0, 'COMMA')}">¥0</div>
+                            <div class="text-muted small" th:if="${pkg.originalPrice != null}">
+                                原价：<span class="text-decoration-line-through" th:text="'¥' + ${#numbers.formatDecimal(pkg.originalPrice, 0, 'COMMA')}">原价</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr/>
+
+                    <div class="mb-4">
+                        <h4 class="mb-3"><i class="bi bi-file-text" style="color: #d63384;"></i> 套餐描述</h4>
+                        <p class="text-muted" th:text="${pkg.description}">套餐描述...</p>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h4 class="mb-3"><i class="bi bi-box-seam" style="color: #d63384;"></i> 套餐内容</h4>
+                            <ul class="list-unstyled">
+                                <li class="feature"><i class="bi bi-check-circle-fill text-success"></i> 拍摄天数：<span th:text="${pkg.shootingDays}">1</span> 天</li>
+                                <li class="feature"><i class="bi bi-check-circle-fill text-success"></i> 拍摄张数：<span th:text="${pkg.photoCount}">0</span> 张</li>
+                                <li class="feature"><i class="bi bi-check-circle-fill text-success"></i> 精修张数：<span th:text="${pkg.retouchCount}">0</span> 张</li>
+                                <li class="feature"><i class="bi bi-check-circle-fill text-success"></i> 相册数量：<span th:text="${pkg.albumCount}">0</span> 本</li>
+                                <li class="feature"><i class="bi bi-check-circle-fill text-success"></i> 相框数量：<span th:text="${pkg.frameCount}">0</span> 个</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="mb-3"><i class="bi bi-gift" style="color: #d63384;"></i> 其他包含</h4>
+                            <p class="text-muted" th:text="${pkg.otherIncluded}">其他包含内容...</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <a th:href="@{/order/create(packageId=${pkg.id}, photographerId=${pkg.photographerId})}" class="btn btn-primary btn-lg flex-grow-1">
+                            <i class="bi bi-calendar-check"></i> 立即预约拍摄
+                        </a>
+                        <button class="btn btn-outline-primary btn-lg" onclick="alert('已添加收藏');">
+                            <i class="bi bi-heart"></i> 收藏
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="form-container mb-4" th:if="${photographer != null}">
+                <h4 class="mb-3"><i class="bi bi-person-badge" style="color: #d63384;"></i> 摄影师信息</h4>
+                <div class="text-center mb-3">
+                    <img th:src="${pkg.photographer_avatar}" class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;" alt="摄影师">
+                </div>
+                <h5 class="text-center" th:text="${pkg.photographer_name}">影楼名称</h5>
+                <p class="text-center text-muted small" th:text="${pkg.photographer_intro}">简介</p>
+                <div class="d-flex justify-content-around text-center">
+                    <div>
+                        <div class="h5 text-warning"><i class="bi bi-star-fill"></i> <span th:text="${pkg.photographer_rating}">5.0</span></div>
+                        <div class="small text-muted">评分</div>
+                    </div>
+                    <div>
+                        <div class="h5 text-primary"><span th:text="${pkg.photographer_experience}">5</span>年</div>
+                        <div class="small text-muted">经验</div>
+                    </div>
+                    <div>
+                        <div class="h5 text-success" th:text="${pkg.photographer_location}">北京</div>
+                        <div class="small text-muted">城市</div>
+                    </div>
+                </div>
+                <hr/>
+                <a th:href="@{/photographer/detail/{id}(id=${pkg.photographerId})}" class="btn btn-outline-primary w-100">
+                    查看摄影师详情
+                </a>
+            </div>
+
+            <div class="form-container" th:if="${recommendPackages != null and !recommendPackages.isEmpty()}">
+                <h4 class="mb-3"><i class="bi bi-stars" style="color: #d63384;"></i> 相关推荐</h4>
+                <div th:each="rec : ${recommendPackages}" class="mb-3 pb-3 border-bottom last:border-0">
+                    <div class="d-flex gap-3">
+                        <img th:src="${rec.coverImage}" class="rounded" style="width: 80px; height: 60px; object-fit: cover;" alt="推荐">
+                        <div class="flex-grow-1">
+                            <a th:href="@{/package/detail/{id}(id=${rec.id})}" class="d-block text-decoration-none text-dark fw-bold" th:text="${#strings.abbreviate(rec.name, 25)}">套餐名称</a>
+                            <div class="price" style="font-size: 16px;" th:text="'¥' + ${#numbers.formatDecimal(rec.price, 0, 'COMMA')}">¥0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h4><i class="bi bi-heart-pink-fill" style="color: #d63384;"></i> 婚纱摄影平台</h4>
+                <p>专业的婚纱摄影服务平台，为您提供优质的摄影师、精美的摄影套餐、贴心的预约服务。</p>
+            </div>
+            <div class="col-md-2">
+                <h4>快速链接</h4>
+                <a th:href="@{/package/list}">摄影套餐</a>
+                <a th:href="@{/sample/list}">客片样片</a>
+                <a th:href="@{/photographer/list}">摄影师</a>
+                <a th:href="@{/appointment/create}">在线预约</a>
+            </div>
+            <div class="col-md-3">
+                <h4>服务支持</h4>
+                <a th:href="@{/about}">关于我们</a>
+                <a th:href="@{/contact}">联系我们</a>
+            </div>
+            <div class="col-md-3">
+                <h4>联系方式</h4>
+                <p><i class="bi bi-telephone-fill"></i> 客服热线：400-888-8888</p>
+                <p><i class="bi bi-envelope-fill"></i> 邮箱：service@wedding.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 婚纱摄影平台 版权所有</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

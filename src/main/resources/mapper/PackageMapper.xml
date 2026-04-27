@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wedding.mapper.PackageMapper">
+
+    <resultMap id="PackageResultMap" type="com.wedding.entity.Package">
+        <id column="id" property="id"/>
+        <result column="photographer_id" property="photographerId"/>
+        <result column="name" property="name"/>
+        <result column="description" property="description"/>
+        <result column="price" property="price"/>
+        <result column="original_price" property="originalPrice"/>
+        <result column="style" property="style"/>
+        <result column="location" property="location"/>
+        <result column="shooting_days" property="shootingDays"/>
+        <result column="photo_count" property="photoCount"/>
+        <result column="retouch_count" property="retouchCount"/>
+        <result column="album_count" property="albumCount"/>
+        <result column="frame_count" property="frameCount"/>
+        <result column="other_included" property="otherIncluded"/>
+        <result column="cover_image" property="coverImage"/>
+        <result column="image_urls" property="imageUrls"/>
+        <result column="status" property="status"/>
+        <result column="is_recommend" property="isRecommend"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="order_count" property="orderCount"/>
+        <result column="rating" property="rating"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectWithConditions" resultMap="PackageResultMap">
+        SELECT p.*, ph.studio_name as photographer_name, ph.cover_image as photographer_avatar
+        FROM `package` p
+        LEFT JOIN photographer ph ON p.photographer_id = ph.id
+        WHERE p.deleted = 0 AND p.status = 1
+        <if test="style != null and style != ''">
+            AND p.style LIKE CONCAT('%', #{style}, '%')
+        </if>
+        <if test="location != null and location != ''">
+            AND p.location = #{location}
+        </if>
+        <if test="priceMin != null">
+            AND p.price >= #{priceMin}
+        </if>
+        <if test="priceMax != null">
+            AND p.price <= #{priceMax}
+        </if>
+        <if test="photographerId != null">
+            AND p.photographer_id = #{photographerId}
+        </if>
+        <if test="isRecommend != null">
+            AND p.is_recommend = #{isRecommend}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (p.name LIKE CONCAT('%', #{keyword}, '%') OR p.description LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+        <choose>
+            <when test="orderBy == 'price_asc'">
+                ORDER BY p.price ASC
+            </when>
+            <when test="orderBy == 'price_desc'">
+                ORDER BY p.price DESC
+            </when>
+            <when test="orderBy == 'rating_desc'">
+                ORDER BY p.rating DESC
+            </when>
+            <when test="orderBy == 'view_desc'">
+                ORDER BY p.view_count DESC
+            </when>
+            <otherwise>
+                ORDER BY p.is_recommend DESC, p.create_time DESC
+            </otherwise>
+        </choose>
+    </select>
+
+    <select id="selectByIdWithPhotographer" resultType="java.util.Map">
+        SELECT p.*, 
+               ph.studio_name as photographer_name,
+               ph.introduction as photographer_intro,
+               ph.style_tags as photographer_styles,
+               ph.rating as photographer_rating,
+               ph.cover_image as photographer_avatar,
+               ph.location as photographer_location,
+               ph.experience_years as photographer_experience
+        FROM `package` p
+        LEFT JOIN photographer ph ON p.photographer_id = ph.id
+        WHERE p.id = #{id} AND p.deleted = 0
+    </select>
+
+    <select id="selectRecommendByViewHistory" resultMap="PackageResultMap">
+        SELECT DISTINCT p.*
+        FROM `package` p
+        WHERE p.deleted = 0 AND p.status = 1
+        AND p.id NOT IN (
+            SELECT target_id FROM view_history 
+            WHERE user_id = #{userId} AND target_type = 1
+        )
+        <if test="userStyles != null and userStyles != ''">
+            AND (
+            <foreach collection="userStyleList" item="style" separator=" OR ">
+                p.style LIKE CONCAT('%', #{style}, '%')
+            </foreach>
+            )
+        </if>
+        ORDER BY p.is_recommend DESC, p.rating DESC, p.view_count DESC
+        LIMIT #{limit}
+    </select>
+</mapper>

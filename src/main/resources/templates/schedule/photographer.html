@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>档期查询 - 婚纱摄影平台</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">
+            <i class="bi bi-heart-pink-fill" style="color: #d63384;"></i> 婚纱摄影平台
+        </a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">首页</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/package/list}">摄影套餐</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/sample/list}">客片样片</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/photographer/list}">摄影师</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/appointment/create}">在线预约</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="detail-header">
+    <div class="container">
+        <h1 class="text-center mb-3" style="font-size: 36px; font-weight: bold; color: #333;">
+            <i class="bi bi-calendar-check" style="color: #d63384;"></i> 档期查询
+        </h1>
+        <p class="text-center text-muted" th:if="${photographer != null}" th:text="${photographer.studioName}">摄影师档期</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="form-container">
+                <h4 class="mb-3"><i class="bi bi-funnel" style="color: #d63384;"></i> 选择摄影师</h4>
+                <div class="list-group">
+                    <a th:href="@{/schedule/photographer/{id}(id=${p.id})}" 
+                       class="list-group-item list-group-item-action"
+                       th:each="p : ${photographers}"
+                       th:classappend="${p.id == photographerId} ? 'active'">
+                        <div class="d-flex align-items-center gap-2">
+                            <img th:src="${p.coverImage}" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;" alt="摄影师">
+                            <div>
+                                <div class="fw-bold" th:text="${p.studioName}">影楼名称</div>
+                                <div class="small text-muted" th:text="${p.location}">城市</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="form-container" th:if="${photographer != null}">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h3 th:text="${photographer.studioName}">影楼名称</h3>
+                        <span class="text-muted"><i class="bi bi-geo-alt"></i> <span th:text="${photographer.location}">城市</span></span>
+                    </div>
+                    <a th:href="@{/appointment/create(photographerId=${photographer.id})}" class="btn btn-primary">
+                        <i class="bi bi-calendar-plus"></i> 立即预约
+                    </a>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h5><i class="bi bi-calendar3" style="color: #d63384;"></i> 档期日历</h5>
+                        <div class="d-flex gap-2">
+                            <span class="badge badge-success">可预约</span>
+                            <span class="badge badge-warning">部分可约</span>
+                            <span class="badge badge-danger">已约满</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 p-3 bg-light rounded">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted">当前选择日期：</span>
+                            <span class="h5 text-primary" th:text="${selectedDate}">日期</span>
+                        </div>
+                    </div>
+
+                    <div th:if="${schedules != null and !schedules.isEmpty()}">
+                        <h5 class="mb-3">当日档期：</h5>
+                        <div class="time-slots">
+                            <div class="time-slot" th:each="s : ${schedules}"
+                                 th:classappend="${s.status == 0} ? 'available' : 'booked'">
+                                <div class="time" th:text="${s.timeSlot}">时间段</div>
+                                <div class="status-text" th:text="${s.status == 0} ? '可预约' : '已预约'">状态</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div th:if="${schedules == null or schedules.isEmpty()}" class="text-center py-5">
+                        <i class="bi bi-calendar-x" style="font-size: 48px; color: #ccc;"></i>
+                        <p class="mt-2 text-muted">该日期暂无档期</p>
+                    </div>
+
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <h6><i class="bi bi-info-circle text-primary"></i> 温馨提示</h6>
+                        <ul class="small text-muted mb-0">
+                            <li>上午时间段：9:00 - 12:00</li>
+                            <li>下午时间段：14:00 - 17:00</li>
+                            <li>全天时间段：9:00 - 18:00</li>
+                            <li>档期锁定后请在24小时内完成支付，否则档期将自动释放</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container mt-4" th:if="${photographer == null}">
+                <div class="text-center py-5">
+                    <i class="bi bi-person-select" style="font-size: 64px; color: #d63384;"></i>
+                    <h4 class="mt-3">请选择摄影师查看档期</h4>
+                    <p class="text-muted">从左侧列表选择一位摄影师，即可查看其档期安排</p>
+                    <a th:href="@{/photographer/list}" class="btn btn-primary mt-2">
+                        <i class="bi bi-people"></i> 浏览摄影师
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h4><i class="bi bi-heart-pink-fill" style="color: #d63384;"></i> 婚纱摄影平台</h4>
+                <p>专业的婚纱摄影服务平台，为您提供优质的摄影师、精美的摄影套餐、贴心的预约服务。</p>
+            </div>
+            <div class="col-md-2">
+                <h4>快速链接</h4>
+                <a th:href="@{/package/list}">摄影套餐</a>
+                <a th:href="@{/sample/list}">客片样片</a>
+                <a th:href="@{/photographer/list}">摄影师</a>
+                <a th:href="@{/appointment/create}">在线预约</a>
+            </div>
+            <div class="col-md-3">
+                <h4>服务支持</h4>
+                <a th:href="@{/about}">关于我们</a>
+                <a th:href="@{/contact}">联系我们</a>
+            </div>
+            <div class="col-md-3">
+                <h4>联系方式</h4>
+                <p><i class="bi bi-telephone-fill"></i> 客服热线：400-888-8888</p>
+                <p><i class="bi bi-envelope-fill"></i> 邮箱：service@wedding.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 婚纱摄影平台 版权所有</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

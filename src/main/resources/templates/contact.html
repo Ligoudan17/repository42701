@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - 婚纱摄影平台</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">
+            <i class="bi bi-heart-pink-fill" style="color: #d63384;"></i> 婚纱摄影平台
+        </a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">首页</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/package/list}">摄影套餐</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/sample/list}">客片样片</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/photographer/list}">摄影师</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/appointment/create}">在线预约</a></li>
+                <li class="nav-item"><a class="nav-link active" th:href="@{/contact}">联系我们</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="detail-header">
+    <div class="container">
+        <h1 class="text-center mb-3" style="font-size: 36px; font-weight: bold; color: #333;">
+            <i class="bi bi-telephone-fill" style="color: #d63384;"></i> 联系我们
+        </h1>
+        <p class="text-center text-muted">我们随时为您服务</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="form-container h-100">
+                <h3 class="mb-4"><i class="bi bi-envelope text-primary"></i> 在线留言</h3>
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">您的姓名 <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="请输入您的姓名">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">联系电话 <span class="text-danger">*</span></label>
+                        <input type="tel" class="form-control" placeholder="请输入您的手机号码">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">电子邮箱</label>
+                        <input type="email" class="form-control" placeholder="请输入您的邮箱">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">留言内容 <span class="text-danger">*</span></label>
+                        <textarea class="form-control" rows="5" placeholder="请输入您的留言内容..."></textarea>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-lg w-100">
+                        <i class="bi bi-send"></i> 提交留言
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="form-container mb-4">
+                <h3 class="mb-4"><i class="bi bi-geo-alt text-primary"></i> 联系方式</h3>
+                <div class="mb-4">
+                    <h5 class="mb-2"><i class="bi bi-telephone-fill text-primary"></i> 客服热线</h5>
+                    <p class="h4 text-primary">400-888-8888</p>
+                    <p class="text-muted small">工作时间：周一至周日 9:00 - 18:00</p>
+                </div>
+                <div class="mb-4">
+                    <h5 class="mb-2"><i class="bi bi-envelope-fill text-primary"></i> 电子邮箱</h5>
+                    <p class="h4 text-primary">service@wedding.com</p>
+                    <p class="text-muted small">我们会在24小时内回复您的邮件</p>
+                </div>
+                <div class="mb-4">
+                    <h5 class="mb-2"><i class="bi bi-geo-alt-fill text-primary"></i> 公司地址</h5>
+                    <p class="text-muted">北京市朝阳区建国路88号xxx大厦A座15层</p>
+                </div>
+                <div>
+                    <h5 class="mb-2"><i class="bi bi-wechat text-primary"></i> 官方微信</h5>
+                    <p class="text-muted">扫描下方二维码关注我们的官方公众号</p>
+                    <div class="bg-light p-3 rounded text-center" style="width: 150px; height: 150px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-qr-code" style="font-size: 64px; color: #999;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h3 class="mb-4"><i class="bi bi-clock text-primary"></i> 营业时间</h3>
+                <table class="table table-borderless text-muted">
+                    <tbody>
+                        <tr>
+                            <td>周一至周五</td>
+                            <td class="text-end text-primary">9:00 - 18:00</td>
+                        </tr>
+                        <tr>
+                            <td>周六</td>
+                            <td class="text-end text-primary">9:00 - 19:00</td>
+                        </tr>
+                        <tr>
+                            <td>周日</td>
+                            <td class="text-end text-primary">10:00 - 17:00</td>
+                        </tr>
+                        <tr>
+                            <td>法定节假日</td>
+                            <td class="text-end text-primary">10:00 - 18:00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 form-container">
+        <h3 class="mb-4 text-center"><i class="bi bi-question-circle text-primary"></i> 常见问题</h3>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <h6 class="text-primary"><i class="bi bi-caret-right"></i> 如何预约拍摄档期？</h6>
+                <p class="text-muted small">您可以通过网站在线预约功能，选择心仪的摄影师和档期，提交预约信息后，我们的客服会在24小时内与您联系确认。</p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <h6 class="text-primary"><i class="bi bi-caret-right"></i> 预约后可以修改或取消吗？</h6>
+                <p class="text-muted small">可以。如需修改或取消预约，请提前3天联系客服。特殊情况请与客服协商解决。</p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <h6 class="text-primary"><i class="bi bi-caret-right"></i> 拍摄费用如何支付？</h6>
+                <p class="text-muted small">可通过线上支付或线下门店支付。预约时支付定金，拍摄前支付尾款。支持微信、支付宝、银行卡等多种支付方式。</p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <h6 class="text-primary"><i class="bi bi-caret-right"></i> 多久可以拿到照片？</h6>
+                <p class="text-muted small">通常拍摄后1-2周可以选片，选片后3-4周可以拿到精修照片和产品。具体时间根据套餐内容可能有所不同。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h4><i class="bi bi-heart-pink-fill" style="color: #d63384;"></i> 婚纱摄影平台</h4>
+                <p>专业的婚纱摄影服务平台，为您提供优质的摄影师、精美的摄影套餐、贴心的预约服务。</p>
+            </div>
+            <div class="col-md-2">
+                <h4>快速链接</h4>
+                <a th:href="@{/package/list}">摄影套餐</a>
+                <a th:href="@{/sample/list}">客片样片</a>
+                <a th:href="@{/photographer/list}">摄影师</a>
+                <a th:href="@{/appointment/create}">在线预约</a>
+            </div>
+            <div class="col-md-3">
+                <h4>服务支持</h4>
+                <a th:href="@{/about}">关于我们</a>
+                <a th:href="@{/contact}">联系我们</a>
+            </div>
+            <div class="col-md-3">
+                <h4>联系方式</h4>
+                <p><i class="bi bi-telephone-fill"></i> 客服热线：400-888-8888</p>
+                <p><i class="bi bi-envelope-fill"></i> 邮箱：service@wedding.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 婚纱摄影平台 版权所有</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 package com.wedding.service.impl;
 
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.wedding.dto.OrderDTO;
@@ -18,6 +19,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -34,6 +36,26 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Order createOrder(OrderDTO dto, Long userId) {
+        if (userId == null) {
+            log.error("创建订单失败：userId为null");
+            throw new IllegalArgumentException("用户ID不能为空");
+        }
+        
+        if (StrUtil.isBlank(dto.getCustomerName())) {
+            log.error("创建订单失败：客户姓名为空");
+            throw new IllegalArgumentException("客户姓名不能为空");
+        }
+        
+        if (StrUtil.isBlank(dto.getCustomerPhone())) {
+            log.error("创建订单失败：客户电话为空");
+            throw new IllegalArgumentException("客户电话不能为空");
+        }
+        
+        if (dto.getPhotographerId() == null && dto.getPackageId() == null) {
+            log.error("创建订单失败：摄影师ID和套餐ID不能同时为空");
+            throw new IllegalArgumentException("请选择摄影师或套餐");
+        }
+
         Order order = new Order();
         order.setOrderNo("ORD" + IdUtil.getSnowflakeNextIdStr());
         order.setUserId(userId);
@@ -46,30 +68,67 @@ public class OrderServiceImpl implements OrderService {
         order.setCustomerPhone(dto.getCustomerPhone());
         order.setCustomerRemark(dto.getCustomerRemark());
         order.setStatus(0);
+        order.setPaidAmount(BigDecimal.ZERO);
+        order.setDiscountAmount(BigDecimal.ZERO);
 
         if (dto.getPackageId() != null) {
-            Package pkg = packageMapper.selectById(dto.getPackageId());
-            if (pkg != null) {
-                order.setPackageName(pkg.getName());
-                order.setPackagePrice(pkg.getPrice());
-                if (dto.getTotalAmount() == null) {
-                    order.setTotalAmount(pkg.getPrice());
-                } else {
-                    order.setTotalAmount(dto.getTotalAmount());
-                }
-                order.setPaidAmount(java.math.BigDecimal.ZERO);
-                order.setDiscountAmount(java.math.BigDecimal.ZERO);
+            LambdaQueryWrapper<Package> pkgWrapper = new LambdaQueryWrapper<>();
+            pkgWrapper.eq(Package::getId, dto.getPackageId())
+                    .eq(Package::getDeleted, 0)
+                    .eq(Package::getStatus, 1);
+            Package pkg = packageMapper.selectOne(pkgWrapper);
+            
+            if (pkg == null) {
+                log.error("创建订单失败：套餐不存在，packageId={}", dto.getPackageId());
+                throw new IllegalArgumentException("套餐不存在或已下架");
             }
+            
+            order.setPackageName(pkg.getName());
+            order.setPackagePrice(pkg.getPrice());
+            
+            if (dto.getTotalAmount() == null) {
+                order.setTotalAmount(pkg.getPrice());
+            } else {
+                if (dto.getTotalAmount().compareTo(BigDecimal.ZERO) < 0) {
+                    log.error("创建订单失败：订单金额不能为负数");
+                    throw new IllegalArgumentException("订单金额不能为负数");
+                }
+                order.setTotalAmount(dto.getTotalAmount());
+            }
+            
+            if (order.getPhotographerId() == null) {
+                order.setPhotographerId(pkg.getPhotographerId());
+            }
+        } else {
+            if (dto.getTotalAmount() == null || dto.getTotalAmount().compareTo(BigDecimal.ZERO) <= 0) {
+                log.error("创建订单失败：订单金额不能为空或无效");
+                throw new IllegalArgumentException("请输入有效的订单金额");
+            }
+            order.setTotalAmount(dto.getTotalAmount());
         }
 
         orderMapper.insert(order);
 
         if (dto.getScheduleId() != null) {
-            Schedule schedule = scheduleMapper.selectById(dto.getScheduleId());
-            if (schedule != null && schedule.getStatus() == 0) {
-                schedule.setStatus(1);
-                schedule.setOrderId(order.getId());
-                scheduleMapper.updateById(schedule);
+            LambdaQueryWrapper<Schedule> scheduleWrapper = new LambdaQueryWrapper<>();
+            scheduleWrapper.eq(Schedule::getId, dto.getScheduleId())
+                    .eq(Schedule::getDeleted, 0)
+                    .eq(Schedule::getStatus, 0);
+            Schedule schedule = scheduleMapper.selectOne(scheduleWrapper);
+            
+            if (schedule == null) {
+                log.warn("档期不存在或已被预约，scheduleId={}", dto.getScheduleId());
+            } else {
+                LambdaUpdateWrapper<Schedule> updateWrapper = new LambdaUpdateWrapper<>();
+                updateWrapper.eq(Schedule::getId, dto.getScheduleId())
+                        .eq(Schedule::getStatus, 0)
+                        .eq(Schedule::getDeleted, 0)
+                        .set(Schedule::getStatus, 1)
+                        .set(Schedule::getOrderId, order.getId());
+                int updated = scheduleMapper.update(null, updateWrapper);
+                if (updated <= 0) {
+                    log.warn("档期更新失败，可能已被其他订单锁定，scheduleId={}", dto.getScheduleId());
+                }
             }
         }
 
@@ -79,11 +138,20 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public Order getById(Long id) {
-        return orderMapper.selectById(id);
+        if (id == null) {
+            return null;
+        }
+        LambdaQueryWrapper<Order> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Order::getId, id)
+                .eq(Order::getDeleted, 0);
+        return orderMapper.selectOne(wrapper);
     }
 
     @Override
     public Order getByOrderNo(String orderNo) {
+        if (StrUtil.isBlank(orderNo)) {
+            return null;
+        }
         LambdaQueryWrapper<Order> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Order::getOrderNo, orderNo)
                 .eq(Order::getDeleted, 0);
@@ -92,6 +160,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<Order> getByUserId(Long userId) {
+        if (userId == null) {
+            return java.util.Collections.emptyList();
+        }
         LambdaQueryWrapper<Order> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Order::getUserId, userId)
                 .eq(Order::getDeleted, 0)
@@ -101,6 +172,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<Order> getByPhotographerId(Long photographerId) {
+        if (photographerId == null) {
+            return java.util.Collections.emptyList();
+        }
         LambdaQueryWrapper<Order> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Order::getPhotographerId, photographerId)
                 .eq(Order::getDeleted, 0)
@@ -110,6 +184,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<Order> getByStatus(Integer status) {
+        if (status == null) {
+            return java.util.Collections.emptyList();
+        }
         LambdaQueryWrapper<Order> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Order::getStatus, status)
                 .eq(Order::getDeleted, 0)
@@ -120,6 +197,11 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean updateStatus(Long id, Integer status, String remark) {
+        if (id == null || status == null) {
+            log.warn("更新订单状态参数无效，id={}, status={}", id, status);
+            return false;
+        }
+
         LambdaUpdateWrapper<Order> wrapper = new LambdaUpdateWrapper<>();
         wrapper.eq(Order::getId, id)
                 .eq(Order::getDeleted, 0)
@@ -135,14 +217,36 @@ public class OrderServiceImpl implements OrderService {
             wrapper.set(Order::getAdminRemark, remark);
         }
 
-        return orderMapper.update(null, wrapper) > 0;
+        int updated = orderMapper.update(null, wrapper);
+        if (updated > 0) {
+            log.info("订单状态更新成功，orderId={}, status={}", id, status);
+            return true;
+        } else {
+            log.warn("订单状态更新失败，订单可能不存在或已删除，orderId={}", id);
+            return false;
+        }
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean payOrder(Long id, String paymentMethod) {
-        Order order = orderMapper.selectById(id);
+        if (id == null) {
+            log.warn("支付订单参数无效，orderId为null");
+            return false;
+        }
+
+        LambdaQueryWrapper<Order> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(Order::getId, id)
+                .eq(Order::getDeleted, 0);
+        Order order = orderMapper.selectOne(queryWrapper);
+        
         if (order == null) {
+            log.warn("订单不存在或已删除，orderId={}", id);
+            return false;
+        }
+
+        if (order.getTotalAmount() == null) {
+            log.error("订单金额为空，无法支付，orderId={}", id);
             return false;
         }
 
@@ -157,11 +261,27 @@ public class OrderServiceImpl implements OrderService {
         boolean success = orderMapper.update(null, wrapper) > 0;
 
         if (success && order.getPackageId() != null) {
-            Package pkg = packageMapper.selectById(order.getPackageId());
+            LambdaQueryWrapper<Package> pkgWrapper = new LambdaQueryWrapper<>();
+            pkgWrapper.eq(Package::getId, order.getPackageId())
+                    .eq(Package::getDeleted, 0);
+            Package pkg = packageMapper.selectOne(pkgWrapper);
+            
             if (pkg != null) {
-                pkg.setOrderCount(pkg.getOrderCount() + 1);
-                packageMapper.updateById(pkg);
+                LambdaUpdateWrapper<Package> updatePkgWrapper = new LambdaUpdateWrapper<>();
+                updatePkgWrapper.eq(Package::getId, order.getPackageId())
+                        .eq(Package::getDeleted, 0)
+                        .setSql("order_count = order_count + 1");
+                int updated = packageMapper.update(null, updatePkgWrapper);
+                if (updated > 0) {
+                    log.info("套餐订单计数更新成功，packageId={}", order.getPackageId());
+                }
+            } else {
+                log.warn("套餐不存在，无法更新订单计数，packageId={}", order.getPackageId());
             }
+        }
+
+        if (success) {
+            log.info("订单支付成功，orderId={}, paymentMethod={}", id, paymentMethod);
         }
 
         return success;
@@ -170,8 +290,18 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean cancelOrder(Long id, String reason) {
-        Order order = orderMapper.selectById(id);
+        if (id == null) {
+            log.warn("取消订单参数无效orderId为null");
+            return false;
+        }
+
+        LambdaQueryWrapper<Order> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(Order::getId, id)
+                .eq(Order::getDeleted, 0);
+        Order order = orderMapper.selectOne(queryWrapper);
+        
         if (order == null) {
+            log.warn("订单不存在或已删除，orderId={}", id);
             return false;
         }
 
@@ -185,12 +315,23 @@ public class OrderServiceImpl implements OrderService {
         boolean success = orderMapper.update(null, wrapper) > 0;
 
         if (success && order.getScheduleId() != null) {
-            Schedule schedule = scheduleMapper.selectById(order.getScheduleId());
-            if (schedule != null) {
-                schedule.setStatus(0);
-                schedule.setOrderId(null);
-                scheduleMapper.updateById(schedule);
+            LambdaUpdateWrapper<Schedule> scheduleWrapper = new LambdaUpdateWrapper<>();
+            scheduleWrapper.eq(Schedule::getId, order.getScheduleId())
+                    .eq(Schedule::getOrderId, order.getId())
+                    .eq(Schedule::getDeleted, 0)
+                    .set(Schedule::getStatus, 0)
+                    .set(Schedule::getOrderId, null);
+            
+            int updated = scheduleMapper.update(null, scheduleWrapper);
+            if (updated > 0) {
+                log.info("订单取消，档期已释放，scheduleId={}", order.getScheduleId());
+            } else {
+                log.warn("订单取消时档期释放失败，scheduleId={}", order.getScheduleId());
             }
+        }
+
+        if (success) {
+            log.info("订单取消成功，orderId={}, reason={}", id, reason);
         }
 
         return success;
